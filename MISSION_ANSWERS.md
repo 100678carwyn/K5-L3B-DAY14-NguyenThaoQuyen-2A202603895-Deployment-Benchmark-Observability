@@ -357,12 +357,34 @@ $ for i in $(seq 1 40); do curl -s -o /dev/null -w '%{http_code}\n' http://local
 
 ## Part 3: Cloud Deployment
 
-### Exercise 3.1 / 3.2: Deploy agent Part 6 lên Cloud
+### Exercise 3.1: Deploy agent Part 6 lên Railway
 
-_(Chờ deploy để lấy URL public, test 4 lệnh CP6 và chụp `screenshots/dashboard.png`, `screenshots/running.png`, `screenshots/test.png` — xem `DEPLOYMENT.md` sau khi deploy xong)_
+- **Platform:** Railway (project `calm-youth`, environment `production`, Root Directory `06-lab-complete`, kèm service `Redis` kết nối qua `${{Redis.REDIS_URL}}`).
+- **Public URL:** https://k5-l3b-day14-nguyenthaoquyen-2a202603895-deploym-production.up.railway.app
+- **Chi tiết & biến môi trường:** xem [DEPLOYMENT.md](DEPLOYMENT.md) (các biến `AGENT_API_KEY`, `REDIS_URL`, `ENVIRONMENT=production`, `RATE_LIMIT_PER_MINUTE=10`, `DAILY_BUDGET_USD=1.0`, `LOG_LEVEL=INFO`, `PORT` đặt trên Railway Variables, không ghi secret vào repo).
+- **Screenshots:**
+  - [Dashboard (agent + Redis Online)](screenshots/dashboard.png)
+  - [Deploy Logs đang chạy trên cổng 8080](screenshots/running.png)
+  - [Kết quả test 4 lệnh curl CP6](screenshots/test.png)
 
-- **Platform:** _(Railway hoặc Render — chưa deploy)_
-- **Public URL:** _(chưa có)_
+**Kiểm tra URL public:**
+
+```text
+$ curl -sS -w '\nHTTP %{http_code}\n' "$BASE/health"
+{"status":"ok","environment":"production"}
+HTTP 200
+
+$ curl -sS -w '\nHTTP %{http_code}\n' "$BASE/ready"
+{"ready":true}
+HTTP 200
+
+$ curl -sS -w '\nHTTP %{http_code}\n' -X POST "$BASE/ask" -H 'Content-Type: application/json' -d '{"question":"Hello"}'
+{"detail":"Invalid or missing API key."}
+HTTP 401
+
+$ curl -sS -o /dev/null -w '%{http_code}\n' -X POST "$BASE/ask" -H 'Content-Type: application/json' -H "X-API-Key: $AGENT_API_KEY" -d '{"question":"Hello"}'
+200
+```
 
 ### So sánh `06-lab-complete/railway.toml` và `06-lab-complete/render.yaml`
 
