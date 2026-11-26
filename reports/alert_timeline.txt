@@ -1,0 +1,16 @@
+0 LLMCostBurnRateHigh=firing
+11 LLMCostBurnRateHigh=firing
+21 LLMCostBurnRateHigh=firing | AgentHighErrorRate=pending | AgentHighLatencyP95=pending
+31 LLMCostBurnRateHigh=firing | AgentHighErrorRate=pending | AgentHighLatencyP95=pending
+41 AgentHighErrorRate=pending | AgentHighLatencyP95=pending | LLMCostBurnRateHigh=firing
+51 AgentHighErrorRate=pending | AgentHighLatencyP95=pending | LLMCostBurnRateHigh=firing
+61 AgentHighErrorRate=pending | AgentHighLatencyP95=pending | LLMCostBurnRateHigh=firing
+71 AgentHighErrorRate=pending | AgentHighLatencyP95=pending | LLMCostBurnRateHigh=firing
+82 AgentHighErrorRate=firing | AgentHighLatencyP95=pending | LLMCostBurnRateHigh=firing
+91 AgentHighErrorRate=firing | AgentHighLatencyP95=pending | LLMCostBurnRateHigh=firing
+101 AgentHighErrorRate=firing | AgentHighLatencyP95=pending | LLMCostBurnRateHigh=firing
+111 AgentHighErrorRate=firing | AgentHighLatencyP95=pending | LLMCostBurnRateHigh=firing
+121 AgentHighErrorRate=firing | AgentHighLatencyP95=pending | LLMCostBurnRateHigh=firing
+131 AgentHighErrorRate=firing | AgentHighLatencyP95=pending | LLMCostBurnRateHigh=firing
+141 AgentHighErrorRate=firing | AgentHighLatencyP95=pending | LLMCostBurnRateHigh=firing
+151 AgentHighErrorRate=firing | AgentHighLatencyP95=firing | LLMCostBurnRateHigh=firing

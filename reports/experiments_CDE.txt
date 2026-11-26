@@ -1,0 +1,72 @@
+stack up lúc 19:53:23, version=v1
+== E: agent v1 chạy ngay từ đầu, tải 30 user
+E t=0s  no alerts | up=2.0 tok/s_out=n/a hit=n/a cost/h=n/a
+E t=10s  no alerts | up=2.0 tok/s_out=15.324 hit=n/a cost/h=0.01
+E t=21s  no alerts | up=2.0 tok/s_out=87.732 hit=n/a cost/h=0.055
+E t=31s  no alerts | up=2.0 tok/s_out=154.798 hit=n/a cost/h=0.098
+E t=41s  no alerts | up=2.0 tok/s_out=214.082 hit=n/a cost/h=0.135
+E t=51s  no alerts | up=2.0 tok/s_out=276.245 hit=n/a cost/h=0.175
+E t=62s  no alerts | up=2.0 tok/s_out=338.284 hit=n/a cost/h=0.213
+E t=72s  no alerts | up=2.0 tok/s_out=364.879 hit=n/a cost/h=0.255
+E t=82s  no alerts | up=2.0 tok/s_out=366.496 hit=n/a cost/h=0.294
+E t=93s  no alerts | up=2.0 tok/s_out=367.039 hit=n/a cost/h=0.337
+E t=104s  no alerts | up=2.0 tok/s_out=368.124 hit=n/a cost/h=0.377
+E t=114s  no alerts | up=2.0 tok/s_out=372.243 hit=n/a cost/h=0.42
+E t=125s  no alerts | up=2.0 tok/s_out=373.135 hit=n/a cost/h=0.461
+E t=135s  no alerts | up=2.0 tok/s_out=375.932 hit=n/a cost/h=0.502
+E t=145s  no alerts | up=2.0 tok/s_out=378.603 hit=n/a cost/h=0.542
+E t=156s  no alerts | up=2.0 tok/s_out=378.063 hit=n/a cost/h=0.584
+E t=166s  no alerts | up=2.0 tok/s_out=383.048 hit=n/a cost/h=0.625
+E t=176s  no alerts | up=2.0 tok/s_out=376.237 hit=n/a cost/h=0.664
+E t=186s  no alerts | up=2.0 tok/s_out=372.86 hit=n/a cost/h=0.703
+E t=196s  no alerts | up=2.0 tok/s_out=374.451 hit=n/a cost/h=0.743
+E t=207s  no alerts | up=2.0 tok/s_out=368.448 hit=n/a cost/h=0.782
+E t=217s  no alerts | up=2.0 tok/s_out=359.793 hit=n/a cost/h=0.819
+E t=227s  no alerts | up=2.0 tok/s_out=358.236 hit=n/a cost/h=0.857
+E t=237s  no alerts | up=2.0 tok/s_out=361.428 hit=n/a cost/h=0.898
+== đổi sang v2 (để có mốc so sánh retrieval hit)
+V2 t=0s  AgentInstanceDown=pending | up=2.0 tok/s_out=250.623 hit=n/a cost/h=0.941
+V2 t=11s  no alerts | up=2.0 tok/s_out=309.192 hit=3.339 cost/h=1.016
+V2 t=21s  no alerts | up=2.0 tok/s_out=375.779 hit=6.252 cost/h=1.096
+V2 t=31s  no alerts | up=2.0 tok/s_out=435.738 hit=8.983 cost/h=1.172
+V2 t=42s  no alerts | up=2.0 tok/s_out=516.063 hit=11.865 cost/h=1.244
+V2 t=52s  no alerts | up=2.0 tok/s_out=642.534 hit=14.769 cost/h=1.288
+V2 t=62s  no alerts | up=2.0 tok/s_out=730.698 hit=16.673 cost/h=1.321
+V2 t=72s  no alerts | up=2.0 tok/s_out=732.408 hit=16.819 cost/h=1.365
+V2 t=82s  no alerts | up=2.0 tok/s_out=717.244 hit=16.528 cost/h=1.409
+== C: LLM_MODEL=mock-llm-large
+đổi model xong lúc 19:59:36
+C t=0s  AgentInstanceDown=pending | up=2.0 tok/s_out=541.52 hit=12.027 cost/h=1.391
+C t=11s  no alerts | up=2.0 tok/s_out=525.896 hit=11.255 cost/h=2.466
+C t=21s  LLMCostBurnRateHigh=pending | up=2.0 tok/s_out=510.779 hit=10.71 cost/h=3.588
+C t=31s  LLMCostBurnRateHigh=pending | up=2.0 tok/s_out=495.498 hit=10.345 cost/h=4.645
+C t=41s  LLMCostBurnRateHigh=pending | up=2.0 tok/s_out=433.413 hit=10.291 cost/h=5.826
+C t=52s  LLMCostBurnRateHigh=pending | up=2.0 tok/s_out=545.739 hit=12.42 cost/h=6.976
+C t=62s  LLMCostBurnRateHigh=pending | up=2.0 tok/s_out=628.364 hit=14.345 cost/h=8.057
+C t=72s  LLMCostBurnRateHigh=pending | up=2.0 tok/s_out=636.915 hit=14.491 cost/h=9.164
+C t=82s  LLMCostBurnRateHigh=pending | up=2.0 tok/s_out=631.891 hit=14.455 cost/h=10.172
+C t=92s  LLMCostBurnRateHigh=pending | up=2.0 tok/s_out=627.746 hit=14.363 cost/h=11.275
+C t=103s  LLMCostBurnRateHigh=pending | up=2.0 tok/s_out=620.495 hit=14.255 cost/h=12.362
+C t=113s  LLMCostBurnRateHigh=pending | up=2.0 tok/s_out=619.35 hit=14.237 cost/h=13.436
+C t=123s  LLMCostBurnRateHigh=pending | up=2.0 tok/s_out=613.053 hit=14.273 cost/h=14.469
+C t=133s  LLMCostBurnRateHigh=pending | up=2.0 tok/s_out=620.06 hit=14.182 cost/h=15.588
+C t=144s  LLMCostBurnRateHigh=firing | up=2.0 tok/s_out=620.945 hit=14.273 cost/h=16.682
+== DONE
+
+== D: docker pause agent-1 (lượt chạy riêng, cùng script; bỏ các dòng sau unpause vì container bị tạo lại làm số nhiễu)
+paused
+D t=0s  AgentHighLatencyP95=pending  | up=2.0 cost_per_h=1.1054
+D t=11s  AgentHighLatencyP95=pending  | up=1.0 cost_per_h=1.125
+D t=22s  AgentHighLatencyP95=pending | AgentInstanceDown=pending  | up=1.0 cost_per_h=1.1697
+D t=32s  AgentHighLatencyP95=pending | AgentInstanceDown=pending  | up=1.0 cost_per_h=1.185
+D t=42s  AgentHighLatencyP95=pending | AgentInstanceDown=pending  | up=1.0 cost_per_h=1.2155
+D t=53s  AgentHighLatencyP95=pending | AgentInstanceDown=firing  | up=1.0 cost_per_h=1.2484
+D t=63s  AgentInstanceDown=firing  | up=1.0 cost_per_h=1.2849
+D t=74s  AgentInstanceDown=firing | AgentInstanceDown=pending  | up=0.0 cost_per_h=1.2391
+D t=87s  AgentInstanceDown=pending | AgentInstanceDown=firing  | up=0.0 cost_per_h=1.194
+D t=98s  AgentInstanceDown=firing | AgentInstanceDown=pending  | up=0.0 cost_per_h=1.1537
+D t=110s  AgentInstanceDown=firing | AgentInstanceDown=firing  | up=0.0 cost_per_h=1.1097
+D t=121s  AgentHighLatencyP95=pending | AgentInstanceDown=firing | AgentInstanceDown=firing  | up=0.0 cost_per_h=1.0628
+D t=133s  AgentInstanceDown=firing | AgentInstanceDown=firing  | up=0.0 cost_per_h=1.0213
+D t=144s  AgentInstanceDown=firing | AgentInstanceDown=firing  | up=0.0 cost_per_h=0.9675
+unpaused
