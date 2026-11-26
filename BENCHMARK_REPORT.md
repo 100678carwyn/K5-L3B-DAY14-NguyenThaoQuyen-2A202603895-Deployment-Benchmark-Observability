@@ -99,7 +99,7 @@ Mình làm một thí nghiệm gộp A và B cùng lúc: `MOCK_ERROR_RATE=0.2` v
 | A | `MOCK_ERROR_RATE=0.2` | `AgentHighErrorRate` (pending lúc ~21 s) | ~82 s (rule `for: 1m`) | Error rate |
 | B | `MOCK_SLOW_RATE=0.3` | `AgentHighLatencyP95` (pending lúc ~21 s) | ~151 s (rule `for: 2m`) | p95/p99 theo thời gian |
 | C | `LLM_MODEL=mock-llm-large` | `LLMCostBurnRateHigh` (pending trước giây 41) | ~144 s (rule `for: 2m`) | Cost burn rate (USD/giờ), LLM cost (1h) |
-| D | `docker pause` 1 instance | `AgentInstanceDown` (pending ~22 s) | ~53 s (rule `for: 30s`) | Instances up (từ 2 xuống 1) |
+| D | `docker pause` 1 instance | `AgentInstanceDown` (pending sau ~16 s) | ~47 s (rule `for: 30s`) | Instances up (từ 2 xuống 1) |
 | E | `AGENT_VERSION=v1` | **không có alert nào** (theo dõi 4 phút) | không firing | Retrieval hit ratio mất, tokens/s thay đổi |
 
 Lưu ý: `LLMCostBurnRateHigh` đã firing từ giây 0, do hai lần benchmark Locust 100 user trước đó làm cost/giờ vượt ngưỡng (cửa sổ `rate(...[5m])`). Nó **không** do thí nghiệm này nên không tính. Unit test alert: `promtool test rules` báo SUCCESS.
@@ -107,7 +107,7 @@ Lưu ý: `LLMCostBurnRateHigh` đã firing từ giây 0, do hai lần benchmark 
 Chi tiết đã đo (file `reports/experiments_CDE.txt`):
 
 - **C:** chi phí ước tính tăng từ khoảng 1.17 USD/giờ (v2, model small) lên 16.7 USD/giờ khi chuyển sang `mock-llm-large` (cửa sổ `rate(...[5m])` nên số còn tăng dần), vượt ngưỡng 2 USD/giờ.
-- **D** (log gốc ở cuối `reports/experiments_CDE.txt`): sau `docker pause`, `up` của agent giảm từ 2 xuống 1; alert pending sau ~22 s, firing sau ~53 s. Vì Prometheus tìm agent qua DNS nên container bị pause vẫn còn trong DNS nhưng không trả lời (`up == 0`). Lưu ý: từ giây ~74 `up` về 0 (cả 2 agent), mình chưa giải thích được (có thể do Docker/Mac bị ngủ lúc đó), nên chỉ dùng mốc pending ~22 s và firing ~53 s, là lúc `up` mới giảm từ 2 xuống 1.
+- **D** (log gốc ở cuối `reports/experiments_CDE.txt`, đo mỗi 5 s, chạy riêng): sau `docker pause agent-1`, `up` của riêng agent đó về 0 trong vòng 11 s (agent còn lại vẫn 1); `AgentInstanceDown` pending ở ~16 s và firing ở ~47 s (đúng `for: 30s` cộng chu kỳ scrape). Sau `docker unpause`, `up` hồi phục về 2 và alert tắt trong 5 s. Vì Prometheus tìm agent qua DNS nên container bị pause vẫn còn trong DNS nhưng không trả lời (`up == 0`); nếu dùng `docker stop` thì container biến khỏi DNS và sẽ không có alert.
 - **E:** với agent v1, 24 lần lấy mẫu (4 phút, tải 30 user) đều là `no alerts`, trong khi chất lượng giảm nặng (accuracy 4.3 % ở mục 3). Metric `agent_retrieval_total{result="hit"}` không có dữ liệu ở v1, còn khi chuyển sang v2 nó lên khoảng 9 đến 17 lượt/giây, và tokens đầu ra tăng từ khoảng 370/s (v1) lên 435 đến 730/s (v2).
 
 **Thí nghiệm E không làm alert nào firing. Bạn sẽ phát hiện loại sự cố này trong production bằng cách nào?** Alert hạ tầng (error rate, latency, instance down, cost) chỉ nhìn thấy latency, lỗi và cost, không biết câu trả lời có đúng không. Cần chạy eval trên golden dataset định kỳ hoặc trong CI (như mục 3, accuracy v1 chỉ 4.3 %), theo dõi phản hồi của người dùng, và nếu có thì lấy mẫu một phần câu trả lời thật để chấm điểm.
@@ -130,6 +130,27 @@ Trace lỗi (ảnh `jaeger-error-trace.png`): `trace_id` `edfc663e1a534eb20132f9
 ```json
 {"ts": "2026-11-26T10:53:43.839799+00:00", "level": "INFO", "service": "observable-agent", "instance": "da67144cc1e1", "event": "llm_error", "trace_id": "edfc663e1a534eb20132f92d7ebc21dc", "span_id": "791a631399672478", "request_id": "a6255e9866da", "error": "Upstream LLM error: 503 Service Unavailable (mock)"}
 ```
+
+### 4.4 Trả lời Exercise 7.4
+
+Chạy Locust 30 user, ramp 5, rồi mở dashboard "Day 14 — AI Agent Overview". Số liệu lấy từ `screenshots/grafana-dashboard.png` (Traffic 14.2 req/s, Error rate 19.70 %, Latency p95 1.93 s, Instances up 2, LLM cost (1h) $0.3015).
+
+**1. p95 và avg đang là bao nhiêu? Khoảng cách giữa chúng nói lên điều gì?**
+- p95 đang là **1.93 s** (ô Latency p95 trên dashboard).
+- Avg: _[điền giá trị avg từ panel "Latency /ask — p50 / p95 / p99"]_.
+- Khoảng cách: p50 nằm quanh 0.2 s, còn p95 và p99 vọt lên 2–5 s trong lúc có tải. Phần lớn request nhanh, nhưng một nhóm nhỏ rất chậm, và avg bị kéo xuống nên không phản ánh được nhóm chậm này. Vì vậy SLO nên đặt theo p95/p99 (xem mục 1).
+
+**2. Panel "Requests/s theo instance": Nginx có chia đều traffic cho 2 instance không?**
+- _[Chưa trả lời: ảnh `grafana-dashboard.png` cắt mất panel này. Cần mở Grafana, xem hai đường instance, rồi ghi nhận xét.]_
+- Cơ sở từ cấu hình: `nginx/nginx.conf` dùng `upstream agent_cluster` với `server agent:8000 resolve;` và không khai báo `least_conn` hay `hash`, nên Nginx dùng mặc định round-robin. Với cấu hình này, hai instance sẽ nhận lượng request gần bằng nhau.
+
+**3. Vì sao input tokens/s lớn hơn output tokens/s?**
+- Trên ảnh, đường `input` và `output` của panel "Tokens/s" không rõ tách bạch, nên chưa đọc được giá trị từng đường. _[Điền sau khi đọc panel.]_
+- Lý do chung: mỗi lần gọi LLM, input gồm câu hỏi, lịch sử hội thoại và context lấy từ retrieval, còn output chỉ là câu trả lời. Trace của một request trong mục 4.3 cho thấy đúng điều này: `input_tokens: 76`, `output_tokens: 39`.
+
+**4. `curl http://localhost:8080/metrics` trả về gì? Vì sao?**
+- Trả về **404**. Trong `nginx/nginx.conf` có `location = /metrics { return 404; }`: Nginx chặn `/metrics` từ bên ngoài, vì metric lộ thông tin về route và lưu lượng.
+- Prometheus không đi qua Nginx mà scrape trực tiếp `agent:8000/metrics` trong mạng nội bộ Docker, nên vẫn lấy được metric (dashboard có số liệu).
 
 ---
 
