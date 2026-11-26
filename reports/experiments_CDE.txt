@@ -53,20 +53,55 @@ C t=133s  LLMCostBurnRateHigh=pending | up=2.0 tok/s_out=620.06 hit=14.182 cost/
 C t=144s  LLMCostBurnRateHigh=firing | up=2.0 tok/s_out=620.945 hit=14.273 cost/h=16.682
 == DONE
 
-== D: docker pause agent-1 (lượt chạy riêng, cùng script; bỏ các dòng sau unpause vì container bị tạo lại làm số nhiễu)
-paused
-D t=0s  AgentHighLatencyP95=pending  | up=2.0 cost_per_h=1.1054
-D t=11s  AgentHighLatencyP95=pending  | up=1.0 cost_per_h=1.125
-D t=22s  AgentHighLatencyP95=pending | AgentInstanceDown=pending  | up=1.0 cost_per_h=1.1697
-D t=32s  AgentHighLatencyP95=pending | AgentInstanceDown=pending  | up=1.0 cost_per_h=1.185
-D t=42s  AgentHighLatencyP95=pending | AgentInstanceDown=pending  | up=1.0 cost_per_h=1.2155
-D t=53s  AgentHighLatencyP95=pending | AgentInstanceDown=firing  | up=1.0 cost_per_h=1.2484
-D t=63s  AgentInstanceDown=firing  | up=1.0 cost_per_h=1.2849
-D t=74s  AgentInstanceDown=firing | AgentInstanceDown=pending  | up=0.0 cost_per_h=1.2391
-D t=87s  AgentInstanceDown=pending | AgentInstanceDown=firing  | up=0.0 cost_per_h=1.194
-D t=98s  AgentInstanceDown=firing | AgentInstanceDown=pending  | up=0.0 cost_per_h=1.1537
-D t=110s  AgentInstanceDown=firing | AgentInstanceDown=firing  | up=0.0 cost_per_h=1.1097
-D t=121s  AgentHighLatencyP95=pending | AgentInstanceDown=firing | AgentInstanceDown=firing  | up=0.0 cost_per_h=1.0628
-D t=133s  AgentInstanceDown=firing | AgentInstanceDown=firing  | up=0.0 cost_per_h=1.0213
-D t=144s  AgentInstanceDown=firing | AgentInstanceDown=firing  | up=0.0 cost_per_h=0.9675
-unpaused
+== D: docker pause agent-1 (lượt chạy riêng, đo mỗi 5 s, tải 30 user)
+== tải 30 user, mặc định (v2, small, lỗi 1 %), chưa pause
+BASE t=0s  no alerts | up_total=2 [172.20.0.4=1,172.20.0.6=1]
+BASE t=7s  no alerts | up_total=2 [172.20.0.4=1,172.20.0.6=1]
+BASE t=12s  no alerts | up_total=2 [172.20.0.4=1,172.20.0.6=1]
+BASE t=17s  no alerts | up_total=2 [172.20.0.4=1,172.20.0.6=1]
+BASE t=22s  no alerts | up_total=2 [172.20.0.4=1,172.20.0.6=1]
+BASE t=27s  no alerts | up_total=2 [172.20.0.4=1,172.20.0.6=1]
+BASE t=32s  no alerts | up_total=2 [172.20.0.4=1,172.20.0.6=1]
+BASE t=38s  no alerts | up_total=2 [172.20.0.4=1,172.20.0.6=1]
+BASE t=43s  no alerts | up_total=2 [172.20.0.4=1,172.20.0.6=1]
+BASE t=48s  no alerts | up_total=2 [172.20.0.4=1,172.20.0.6=1]
+BASE t=53s  no alerts | up_total=2 [172.20.0.4=1,172.20.0.6=1]
+BASE t=58s  no alerts | up_total=2 [172.20.0.4=1,172.20.0.6=1]
+== docker pause agent-1 (t=0)
+D t=0s  no alerts | up_total=2 [172.20.0.4=1,172.20.0.6=1]
+D t=6s  no alerts | up_total=2 [172.20.0.4=1,172.20.0.6=1]
+D t=11s  no alerts | up_total=1 [172.20.0.4=1,172.20.0.6=0]
+D t=16s  AgentInstanceDown=pending | up_total=1 [172.20.0.4=1,172.20.0.6=0]
+D t=21s  AgentInstanceDown=pending | up_total=1 [172.20.0.4=1,172.20.0.6=0]
+D t=26s  AgentInstanceDown=pending | up_total=1 [172.20.0.4=1,172.20.0.6=0]
+D t=31s  AgentInstanceDown=pending | up_total=1 [172.20.0.4=1,172.20.0.6=0]
+D t=36s  AgentInstanceDown=pending | up_total=1 [172.20.0.4=1,172.20.0.6=0]
+D t=42s  AgentInstanceDown=pending | up_total=1 [172.20.0.4=1,172.20.0.6=0]
+D t=47s  AgentInstanceDown=firing | up_total=1 [172.20.0.4=1,172.20.0.6=0]
+D t=52s  AgentInstanceDown=firing | up_total=1 [172.20.0.4=1,172.20.0.6=0]
+D t=57s  AgentInstanceDown=firing | up_total=1 [172.20.0.4=1,172.20.0.6=0]
+D t=62s  AgentInstanceDown=firing | up_total=1 [172.20.0.4=1,172.20.0.6=0]
+D t=67s  AgentInstanceDown=firing | up_total=1 [172.20.0.4=1,172.20.0.6=0]
+D t=72s  AgentInstanceDown=firing | up_total=1 [172.20.0.4=1,172.20.0.6=0]
+D t=78s  AgentInstanceDown=firing | up_total=1 [172.20.0.4=1,172.20.0.6=0]
+D t=83s  AgentInstanceDown=firing | up_total=1 [172.20.0.4=1,172.20.0.6=0]
+D t=88s  AgentInstanceDown=firing | up_total=1 [172.20.0.4=1,172.20.0.6=0]
+D t=93s  AgentInstanceDown=firing | up_total=1 [172.20.0.4=1,172.20.0.6=0]
+D t=98s  AgentInstanceDown=firing | up_total=1 [172.20.0.4=1,172.20.0.6=0]
+D t=103s  AgentInstanceDown=firing | up_total=1 [172.20.0.4=1,172.20.0.6=0]
+D t=108s  AgentInstanceDown=firing | up_total=1 [172.20.0.4=1,172.20.0.6=0]
+D t=114s  AgentInstanceDown=firing | up_total=1 [172.20.0.4=1,172.20.0.6=0]
+D t=119s  AgentInstanceDown=firing | up_total=1 [172.20.0.4=1,172.20.0.6=0]
+== docker unpause agent-1 (t=0)
+D2 t=0s  AgentInstanceDown=firing | up_total=1 [172.20.0.4=1,172.20.0.6=0]
+D2 t=5s  no alerts | up_total=2 [172.20.0.4=1,172.20.0.6=1]
+D2 t=10s  no alerts | up_total=2 [172.20.0.4=1,172.20.0.6=1]
+D2 t=15s  no alerts | up_total=2 [172.20.0.4=1,172.20.0.6=1]
+D2 t=21s  no alerts | up_total=2 [172.20.0.4=1,172.20.0.6=1]
+D2 t=26s  no alerts | up_total=2 [172.20.0.4=1,172.20.0.6=1]
+D2 t=31s  no alerts | up_total=2 [172.20.0.4=1,172.20.0.6=1]
+D2 t=36s  no alerts | up_total=2 [172.20.0.4=1,172.20.0.6=1]
+D2 t=41s  no alerts | up_total=2 [172.20.0.4=1,172.20.0.6=1]
+D2 t=46s  no alerts | up_total=2 [172.20.0.4=1,172.20.0.6=1]
+D2 t=52s  no alerts | up_total=2 [172.20.0.4=1,172.20.0.6=1]
+D2 t=57s  no alerts | up_total=2 [172.20.0.4=1,172.20.0.6=1]
